@@ -31,7 +31,7 @@ export default defineConfig((config) => {
     ssr:
       config.command === 'build'
         ? {
-            // noExternal: true,
+            noExternal: true,
             //
             // Some dependencies are hard to bundler.
             external: [
