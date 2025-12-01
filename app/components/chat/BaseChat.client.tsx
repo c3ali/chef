@@ -312,7 +312,7 @@ export const BaseChat = React.forwardRef<HTMLDivElement, BaseChatProps>(
                   }}
                 />
               )}
-              {!chatStarted && <Landing />}
+              {!chatStarted && <Landing onImport={onSend} />}
             </div>
             <Workbench
               chatStarted={chatStarted}

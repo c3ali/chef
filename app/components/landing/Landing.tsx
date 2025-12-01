@@ -1,7 +1,23 @@
-export default function Landing() {
+import { GithubImport } from './GithubImport';
+
+interface LandingProps {
+  onImport?: (message: string) => void;
+}
+
+export default function Landing({ onImport }: LandingProps) {
   return (
-    <div className="my-12 flex max-w-chat flex-col">
-      <div className="overflow-hidden rounded-lg border border-neutral-2 dark:border-neutral-10">
+    <div className="my-12 flex max-w-chat flex-col items-center gap-8">
+      <div className="flex flex-col items-center gap-4 text-center">
+        <h2 className="text-2xl font-semibold text-neutral-900 dark:text-white">
+          Start from a GitHub Repository
+        </h2>
+        <p className="text-neutral-600 dark:text-neutral-400">
+          Import an existing project to improve or refactor it.
+        </p>
+        {onImport && <GithubImport onImport={onImport} />}
+      </div>
+
+      <div className="w-full max-w-chat overflow-hidden rounded-lg border border-neutral-2 dark:border-neutral-10">
         <div className="flex items-center border-b border-neutral-2 bg-neutral-1/20 px-4 py-2 dark:border-neutral-10 dark:bg-neutral-11">
           <a
             href="https://github.com/get-convex/chef"
